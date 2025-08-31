@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 def read_file_as_lines(filename):
 	try:
@@ -21,17 +21,17 @@ def rename(srcf='_', dstf='__'):
 	if srcc != dstc:
 		raise RenamerError('mismatch: found %d sources and %d destinations' % (srcc, dstc))
 
-	for i in xrange(srcc):
+	for i in range(srcc):
 		src = srcv[i]
 		dst = dstv[i]
 		if src == dst:
-			print 'skipping %s' % src
+			print('skipping %s' % src)
 		else:
 			try:
 				rename(src, dst)
-				print '%s -> %s' % (src, dst)
+				print('%s -> %s' % (src, dst))
 			except OSError as msg:
-				print 'cannot move %s -> %s: %s' % (src, dst, msg)
+				print('cannot move %s -> %s: %s' % (src, dst, msg))
 
 class RenamerError(Exception): pass
 
@@ -43,6 +43,6 @@ def main():
 		dstf = argv[2]
 	except IndexError: pass
 	try: rename(srcf, dstf)
-	except RenamerError as exc: print exc
+	except RenamerError as exc: print(exc)
 
 if __name__ == '__main__': main()
